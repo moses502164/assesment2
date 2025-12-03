@@ -1,0 +1,20 @@
+from groq import Groq
+
+client = Groq(api_key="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")
+instr = """You are a helpful chatbot"""
+prompt = input("Hi, how can I help you today??!")
+response = client.chat.completions.create(
+    model = "llama-3.3-70b-versatile",
+    temperature = 0.5,
+    messages =[
+        {"role":"system", "content": instr},
+        {"role":"user", "content": prompt}
+    ]
+)
+output = response.choices[0].message.content
+print(output)
+
+with open("clone.txt", 'w') as f:
+    f.write(output)
+
+
